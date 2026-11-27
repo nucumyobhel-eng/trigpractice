@@ -75,13 +75,12 @@ svg#uc{width:100%;aspect-ratio:1;display:block}
 <body>
 <div class="wrap">
 <h1>Special angles and inverse trig drills</h1>
-<p class="sub">Pick the exact value or the principal angle. After every answer you get the concept and a full step-by-step solution.</p>
+<p class="sub">Pick the exact value or the principal angle. The drill keeps going until you stop.</p>
 
 <div class="controls" id="controls">
  <div class="grp"><span>Topic</span><div class="seg" data-k="topic"><button data-v="special">Special values</button><button data-v="inverse">Inverse trig</button><button data-v="mixed">Mixed</button></div></div>
  <div class="grp"><span>Level</span><div class="seg" data-k="level"><button data-v="basic">Basic</button><button data-v="standard">Standard</button><button data-v="challenge">Challenge</button></div></div>
  <div class="grp"><span>Functions</span><div class="seg" data-k="funcs"><button data-v="three">sin, cos, tan</button><button data-v="six">All six</button></div></div>
- <div class="grp"><span>Set length</span><div class="seg" data-k="len"><button data-v="10">10</button><button data-v="20">20</button><button data-v="0">Endless</button></div></div>
 </div>
 
 <main>
@@ -108,7 +107,7 @@ function fv(fn,d){const r=d*Math.PI/180,s=Z(Math.sin(r)),c=Z(Math.cos(r));
  switch(fn){case'sin':return s;case'cos':return c;case'tan':return c?s/c:null;case'csc':return s?1/s:null;case'sec':return c?1/c:null;case'cot':return s?c/s:null}}
 
 const S={topic:'special',unit:'rad',level:'standard',funcs:'three',len:'10'};
-try{Object.assign(S,JSON.parse(localStorage.getItem('trigdrill')||'{}'))}catch(e){}S.unit='rad';
+try{Object.assign(S,JSON.parse(localStorage.getItem('trigdrill')||'{}'))}catch(e){}S.unit='rad';S.len='0';
 
 const rad=n=>`<span class="rad">√<span>${n}</span></span>`;
 const num=t=>t.replace(/√(\d+)/g,(m,n)=>rad(n));
@@ -221,7 +220,7 @@ function draw(it,rev){if(!$('#uc'))return;const c=it.circ;let h='';
 
 /* session */
 let set=[],idx=0,score=0,streak=0,best=0,missed=[],it=null,done=false,total=0;
-function start(items){set=items||[];total=items?items.length:+S.len;idx=0;score=0;streak=0;best=0;missed=[];next()}
+function start(items){S.len='0';set=items||[];total=items?items.length:0;idx=0;score=0;streak=0;best=0;missed=[];next()}
 function next(){if(total&&idx>=total)return summary();it=set[idx]?{...set[idx],choices:shuffle(set[idx].choices)}:mkItem();S.unit=it.unit;done=false;render()}
 function render(){const t=total?`Item <b>${idx+1}</b> of <b>${total}</b>`:`Item <b>${idx+1}</b>`;
  $('#card').innerHTML=`<div class="stats"><span>${t}</span><span>Correct <b>${score}</b></span><span>Streak <b>${streak}</b></span><span>Best streak <b>${best}</b></span></div>
@@ -238,7 +237,6 @@ function answer(i){if(done)return;done=true;const ch=it.choices[i],ok=ch.k===it.
  const ansH=it.ansH||fmtV(it.ans);
  const fb=$('#fb');fb.className='fb on';
  fb.innerHTML=`<div class="verdict ${ok?'y':'n'}">${ok?'Correct.':'Not quite.'} The answer is <span style="font-size:1.25em">${ansH}</span>.</div>
- <div class="blk"><h3>Concept</h3><p>${it.concept}</p></div><div class="blk"><h3>Solution</h3>${ol(it.steps)}</div>
  <div class="row"><button class="btn" id="nx">${total&&idx+1>=total?'See results':'Next item'}</button></div>`;
  draw(it,true);$('#nx').onclick=()=>{idx++;next()};$('#nx').focus({preventScroll:true});
  $('.stats').children[1].innerHTML=`Correct <b>${score}</b>`;$('.stats').children[2].innerHTML=`Streak <b>${streak}</b>`;$('.stats').children[3].innerHTML=`Best streak <b>${best}</b>`}
