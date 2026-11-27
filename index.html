@@ -201,7 +201,7 @@ function mkFnOfInv(){const k=pick(Object.keys(INV)),I=INV[k];let vk=pick(I.dom);
   concept:`${invConcept(k)} To evaluate a function of an inverse, first find the angle α the inverse returns, then evaluate the outer function at α using the unit-circle point (cos α, sin α). ${DEF[g]}`,steps:st,circ:{range:k,rev:a,point:a},cap:`Principal range of ${invN(k)}: ${range(k)}`}}
 function mkItem(){S.unit=Math.random()<.75?'rad':'deg';const it=mkItem0();it.unit=S.unit;return it}
 function mkItem0(){let t=S.topic;if(t==='mixed')t=Math.random()<.5?'special':'inverse';if(t==='special')return mkSpecial();
- if(S.level==='challenge'){const r=Math.random();if(r<.3)return mkInvOf();if(r<.6)return mkFnOfInv()}return mkInverse()}
+ return mkInverse()}
 
 /* unit circle */
 const P=(d,r)=>[+(r*Math.cos(d*Math.PI/180)).toFixed(2),+(-r*Math.sin(d*Math.PI/180)).toFixed(2)];
